@@ -1,4 +1,3 @@
-
 import { NextRequest, NextResponse } from "next/server";
 import { createHmac, randomBytes } from "node:crypto";
 import { isIP } from "node:net";
@@ -17,6 +16,7 @@ import {
 import { validateCheckoutDetails } from "@/lib/commerce/checkout-validation";
 import { getStorefrontConfiguration } from "@/lib/commerce/storefront-config";
 import { verifyCheckoutTurnstile } from "@/lib/security/turnstile";
+import { sendBrevoEmail } from "@/lib/email/brevo"; // <-- ADDED BREVO IMPORT
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -556,6 +556,30 @@ export async function POST(request: NextRequest) {
         );
       }
 
+      // >>> ADDED: BREVO EMAIL FOR ORDER REQUEST <<<
+      if (data.order_status === "pending_review") {
+        const zelleEmail = process.env.ZELLE_RECIPIENT_EMAIL;
+        const contactEmail = validation.data.contact.email;
+        const contactFirstName = validation.data.contact.first_name;
+        
+        if (zelleEmail && contactEmail && contactFirstName) {
+          await sendBrevoEmail({
+            toEmail: contactEmail,
+            toName: contactFirstName,
+            subject: `Order Received: ${data.order_reference} (Pending Manual Review)`,
+            htmlContent: `
+              <div style="font-family: sans-serif; color: #ffffff; background-color: #09070d; padding: 24px; border-radius: 8px;">
+                <h2 style="color: #d8b4fe; margin-top: 0;">Thank you for your order, ${contactFirstName}!</h2>
+                <p>Your order <strong>${data.order_reference}</strong> has been successfully created and is pending manual review.</p>
+                <p>Our team will review your order details shortly. If Zelle payment is required, you will receive a separate email with exact payment instructions, or you can check your order status page.</p>
+                <p>We appreciate your patience and will notify you once your order is confirmed.</p>
+              </div>
+            `,
+          }).catch(err => console.error("Brevo email failed (order request):", err));
+        }
+      }
+      // >>> END ADDED BLOCK <<<
+
       return confirmationResponse({
         success: true,
         order_reference: data.order_reference,
@@ -626,13 +650,30 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    return confirmationResponse({
-      success: true,
-      order_reference: data.order_reference,
-      redirect_to: "/order-confirmation",
-    }, sessionToken);
+    // >>> ADDED: BREVO EMAIL FOR TRUSTED QUOTE SUBMISSION <<<
+    const zelleEmail = process.env.ZELLE_RECIPIENT_EMAIL;
+    const payloadRecord = isRecord(payload) ? payload : {};
+    const contact = isRecord(payloadRecord.contact) ? payloadRecord.contact : {};
+    const contactEmail = typeof contact.email === "string" ? contact.email : "";
+    const contactFirstName = typeof contact.first_name === "string" ? contact.first_name : "";
+    const subtotalCents = typeof payloadRecord.subtotal_cents === "number" ? payloadRecord.subtotal_cents : 0;
+    const shippingCents = typeof payloadRecord.shipping_cents === "number" ? payloadRecord.shipping_cents : 0;
 
-  } catch {
-    return unavailable(securityConsumed);
-  }
-}
+    if (zelleEmail && contactEmail && contactFirstName) {
+      const totalAmount = ((subtotalCents + shippingCents) / 100).toFixed(2);
+
+      await sendBrevoEmail({
+        toEmail: contactEmail,
+        toName: contactFirstName,
+        subject: `Action Required: Complete Your Zelle Payment for Order ${data.order_reference}`,
+        htmlContent: `
+          <div style="font-family: sans-serif; color: #ffffff; background-color: #09070d; padding: 24px; border-radius: 8px;">
+            <h2 style="color: #d8b4fe; margin-top: 0;">Thank you for your order, ${contactFirstName}!</h2>
+            <p>Your order <strong>${data.order_reference}</strong> has been successfully created.</p>
+            <p>To complete your purchase, please send the exact amount via Zelle:</p>
+            <ul style="background-color: #171021; padding: 16px; border-radius: 8px; border: 1px solid #493064; list-style-type: none;">
+              <li style="margin-bottom: 8px;"><strong>Zelle Email:</strong> ${zelleEmail}</li>
+              <li style="margin-bottom: 8px;"><strong>Exact Amount:</strong> $${totalAmount}</li>
+              <li><strong>Payment Memo:</strong> ${data.order_reference} <em style="color: #fbbf24;">(Required for verification)</em></li>
+            </ul>
+            <p>After sending, please return to your order confirmation page and click <strong>"I Sent Payment"</strong> so we can manually verify and process your order.</p>
