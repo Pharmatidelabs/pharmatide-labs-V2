@@ -1,0 +1,357 @@
+
+/* =================================================
+   PHARMATIDE LABS
+   CENTRALIZED ADMIN THEME
+================================================= */
+
+#pl-admin {
+  color-scheme: dark;
+
+  --admin-background: #09070d;
+  --admin-sidebar: #141218;
+  --admin-surface: #1c1923;
+  --admin-input: #25212e;
+  --admin-border: #35303f;
+
+  --admin-purple: #7544ce;
+  --admin-purple-hover: #8755df;
+  --admin-accent: #a78bfa;
+
+  --admin-text: #e5e7eb;
+  --admin-muted: #a3a0ad;
+
+  --admin-success: #86efac;
+  --admin-danger: #fca5a5;
+  --admin-warning: #fcd34d;
+
+  min-height: 100vh;
+
+  background-color: var(--admin-background);
+  color: var(--admin-text);
+}
+
+
+/* =================================================
+   ADMIN FORM CONTROLS
+================================================= */
+
+#pl-admin input,
+#pl-admin textarea,
+#pl-admin select {
+  color-scheme: dark;
+}
+
+#pl-admin input::placeholder,
+#pl-admin textarea::placeholder {
+  color: #8e8998;
+  opacity: 1;
+}
+
+#pl-admin select option {
+  color: var(--admin-text);
+  background-color: var(--admin-input);
+}
+
+#pl-admin input[type="date"] {
+  color-scheme: dark;
+}
+
+#pl-admin input[type="checkbox"],
+#pl-admin input[type="radio"] {
+  accent-color: var(--admin-purple);
+}
+
+#pl-admin button:focus-visible,
+#pl-admin a:focus-visible,
+#pl-admin input:focus-visible,
+#pl-admin select:focus-visible,
+#pl-admin textarea:focus-visible {
+  outline: 2px solid var(--admin-accent);
+  outline-offset: 3px;
+}
+
+
+/* =================================================
+   ADMIN SCROLLBARS
+================================================= */
+
+#pl-admin {
+  scrollbar-color: #493b5e #141218;
+}
+
+#pl-admin ::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+#pl-admin ::-webkit-scrollbar-track {
+  background: #141218;
+}
+
+#pl-admin ::-webkit-scrollbar-thumb {
+  background: #493b5e;
+  border-radius: 8px;
+}
+
+#pl-admin ::-webkit-scrollbar-thumb:hover {
+  background: #624e80;
+}
+
+
+/* =================================================
+   EXISTING PRODUCT MANAGEMENT
+
+   The dedicated Products route supplies
+   its own page heading.
+================================================= */
+
+#pl-existing-product-page > main > div > header {
+  display: none;
+}
+
+
+/* =================================================
+   PRODUCT CONTENT AND SEO PANEL
+================================================= */
+
+#pl-admin #product-content {
+  background-color: var(--admin-surface);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+
+/* =================================================
+   EDITOR CARDS AND PANELS
+================================================= */
+
+#pl-admin #product-content [class~="bg-white"] {
+  background-color: var(--admin-surface);
+}
+
+#pl-admin #product-content [class~="bg-gray-50"],
+#pl-admin #product-content [class~="bg-gray-100"] {
+  background-color: var(--admin-input);
+}
+
+#pl-admin #product-content [class~="bg-gray-200"] {
+  background-color: var(--admin-border);
+}
+
+
+/* =================================================
+   EDITOR BORDERS
+================================================= */
+
+#pl-admin #product-content [class~="border-gray-200"],
+#pl-admin #product-content [class~="border-gray-300"] {
+  border-color: var(--admin-border);
+}
+
+
+/* =================================================
+   EDITOR TYPOGRAPHY
+================================================= */
+
+#pl-admin #product-content [class~="text-gray-900"],
+#pl-admin #product-content [class~="text-gray-800"] {
+  color: var(--admin-text);
+}
+
+#pl-admin #product-content [class~="text-gray-700"],
+#pl-admin #product-content [class~="text-gray-600"] {
+  color: #c5c1ce;
+}
+
+#pl-admin #product-content [class~="text-gray-500"] {
+  color: var(--admin-muted);
+}
+
+#pl-admin #product-content [class~="text-gray-400"] {
+  color: #918b9d;
+}
+
+
+/* =================================================
+   PURPLE BRAND ELEMENTS
+================================================= */
+
+#pl-admin #product-content [class~="text-purple-700"],
+#pl-admin #product-content [class~="text-purple-600"] {
+  color: #c4b5fd;
+}
+
+#pl-admin #product-content [class~="bg-purple-100"] {
+  background-color: #302044;
+}
+
+
+/* =================================================
+   INTERACTIVE EDITOR TOOLBAR
+================================================= */
+
+#pl-admin #product-content
+[class~="hover:bg-gray-200"]:hover {
+  background-color: #35303f;
+}
+
+#pl-admin #product-content
+[class~="hover:bg-gray-100"]:hover {
+  background-color: #302c37;
+}
+
+#pl-admin #product-content
+button[aria-pressed="true"] {
+  background-color: #302044;
+  color: #c4b5fd;
+}
+
+
+/* =================================================
+   PRODUCT EDITOR INPUTS
+================================================= */
+
+#pl-admin #product-content input:not([type="hidden"]),
+#pl-admin #product-content select,
+#pl-admin #product-content textarea {
+  background-color: var(--admin-input);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+
+/* =================================================
+   TIPTAP RICH TEXT EDITOR
+================================================= */
+
+#pl-admin #product-content .tiptap,
+#pl-admin #product-content .ProseMirror {
+  background-color: var(--admin-input);
+  color: var(--admin-text);
+  caret-color: var(--admin-accent);
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+}
+
+#pl-admin #product-content .tiptap h2,
+#pl-admin #product-content .tiptap h3 {
+  color: #f3f0fa;
+}
+
+#pl-admin #product-content .tiptap p,
+#pl-admin #product-content .tiptap li {
+  color: var(--admin-text);
+}
+
+#pl-admin #product-content .tiptap ::selection {
+  background-color: #62449c;
+  color: #ffffff;
+}
+
+
+/* =================================================
+   GOOGLE SEARCH RESULT PREVIEW
+================================================= */
+
+#pl-admin #product-content
+[class~="text-[#202124]"] {
+  color: #e8eaed;
+}
+
+#pl-admin #product-content
+[class~="text-[#1a0dab]"] {
+  color: #8ab4f8;
+}
+
+#pl-admin #product-content
+[class~="text-[#4d5156]"] {
+  color: #bdc1c6;
+}
+
+
+/* =================================================
+   SUCCESS MESSAGES
+================================================= */
+
+#pl-admin #product-content [class~="bg-green-50"],
+#pl-admin #product-content [class~="bg-green-100"] {
+  background-color: #123024;
+}
+
+#pl-admin #product-content [class~="text-green-800"] {
+  color: var(--admin-success);
+}
+
+#pl-admin #product-content [class~="border-green-200"] {
+  border-color: #24573d;
+}
+
+
+/* =================================================
+   ERROR MESSAGES
+================================================= */
+
+#pl-admin #product-content [class~="bg-red-50"],
+#pl-admin #product-content [class~="bg-red-100"] {
+  background-color: #371c23;
+}
+
+#pl-admin #product-content [class~="text-red-800"],
+#pl-admin #product-content [class~="text-red-600"] {
+  color: var(--admin-danger);
+}
+
+#pl-admin #product-content [class~="border-red-200"] {
+  border-color: #71303f;
+}
+
+
+/* =================================================
+   WARNING MESSAGES
+================================================= */
+
+#pl-admin #product-content [class~="text-amber-700"] {
+  color: var(--admin-warning);
+}
+
+#pl-admin #product-content [class~="bg-amber-50"] {
+  background-color: #352a16;
+}
+
+#pl-admin #product-content [class~="border-amber-200"] {
+  border-color: #685025;
+}
+
+
+/* =================================================
+   MOBILE ADMINISTRATION
+================================================= */
+
+@media (max-width: 767px) {
+
+  #pl-admin input:not([type="hidden"]),
+  #pl-admin textarea,
+  #pl-admin select {
+    font-size: 16px;
+  }
+
+}
+
+
+/* =================================================
+   REDUCED MOTION ACCESSIBILITY
+================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #pl-admin *,
+  #pl-admin *::before,
+  #pl-admin *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+}
